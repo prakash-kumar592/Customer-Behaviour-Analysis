@@ -122,9 +122,9 @@ Open the .pbix file to explore and interact with visualizations.
 
 📬 Contact
 
-👤 Author: Aryan Giri
-📧 Email: aryangiri198@gmail.com
+👤 Author: Prakash
+📧 Email: prakash.kumar989810@gmail.com
 
-🔗 LinkedIn: linkedin.com/in/aryan-giri-1298212b1
+🔗 LinkedIn: https://www.linkedin.com/in/prakash-kumar-2b72742ab/
 
-💻 GitHub: github.com/Aryan-nitA
+💻 GitHub: https://github.com/prakash-kumar592
