@@ -1,130 +1,74 @@
-Customer Behavior Data Analytics Project
-📌 Overview
+# Customer Shopping Behavior Analysis
 
-This project analyzes customer behavior using Python, SQL, and Power BI to uncover actionable business insights. It demonstrates a complete end-to-end data analytics workflow — from data ingestion, cleaning, and exploration to SQL querying, dashboard creation, and reporting.
+This project studies **3,900 customer purchase records** to answer business questions: who spends, what sells, and whether discounts and subscriptions go along with higher spending.
 
-The objective is to identify key purchasing patterns, segment customers effectively, and support data-driven decision-making.
+**Workflow:** CSV → cleaning in pandas → PostgreSQL → SQL analysis → Power BI dashboard
 
-📊 Dataset
+## Dataset
+`customer_shopping_behavior.csv` has 3,900 rows and 18 columns.
 
-Name: Customer Behavior Dataset
+| Group | Columns |
+|---|---|
+| Customer | Customer ID, Age, Gender, Location |
+| Product | Item Purchased, Category, Size, Color, Season |
+| Purchase | Purchase Amount (USD), Payment Method, Shipping Type |
+| Behavior | Review Rating, Subscription Status, Discount Applied, Promo Code Used, Previous Purchases, Frequency of Purchases |
 
-Source: (Add source here — e.g., Kaggle or internal data)
+## Data Preparation (`customer_behavior_python.ipynb`)
+1. Explored the data with `head`, `info`, `describe` and null checks.
+2. Filled 37 missing review ratings with the median rating of the same category.
+3. Converted column names to lowercase with underscores.
+4. Added `age_group` (four equal-sized age quartiles).
+5. Added `purchase_frequency_days` (for example, Weekly = 7).
+6. Dropped `promo_code_used`, which was identical to `discount_applied`.
+7. Loaded the result into the PostgreSQL table `customer`.
 
-Description: Contains detailed customer purchase history, demographics, promotional engagement, and spending behavior.
+## Business Questions (`customer_behavior_sql.sql`)
+1. How much revenue comes from male and female customers?
+2. Which customers used a discount but spent at least the average amount?
+3. Which 5 products have the highest average rating?
+4. How does average spend differ between Standard and Express shipping?
+5. Do subscribers spend more than non-subscribers?
+6. Which 5 products are most often bought with a discount?
+7. How many customers are New, Returning or Loyal?
+8. What are the top 3 products in each category?
+9. Are repeat buyers (more than 5 previous purchases) likely to subscribe?
+10. How much revenue does each age group contribute?
 
-Size: ~ (add number of rows/columns)
+## Key Findings
+- **Total revenue:** $233,081, with an average purchase of $59.76.
+- **Gender:** male customers bring $157,890 and female customers $75,191. The gap comes from customer count (2,652 vs 1,248), as average spend is similar.
+- **Subscriptions:** subscribers do not spend more on average ($59.49 vs $59.87).
+- **Discounts:** 839 purchases used a discount and were still at or above the average amount. Hats have the highest discount rate (50%).
+- **Ratings:** Gloves (3.86), Sandals (3.84) and Boots (3.82) rate highest.
+- **Shipping:** average spend is $60.48 for Express and $58.46 for Standard.
+- **Segments:** 83 New (1 previous purchase), 701 Returning (2–10) and 3,116 Loyal (more than 10).
+- **Category:** Clothing earns the most ($104,264), followed by Accessories ($74,200).
+- **Age:** Young Adults contribute the most ($62,143), though the four groups are close.
 
-Key Columns:
+## Tech Stack
+Python (pandas), SQLAlchemy, PostgreSQL, Power BI, Jupyter Notebook
 
-customer_id
+## Project Files
+| File | Purpose |
+|---|---|
+| `customer_shopping_behavior.csv` | Raw data |
+| `customer_behavior_python.ipynb` | Cleaning and loading |
+| `customer_behavior_sql.sql` | Analysis queries |
+| `Customer_Behavior_Dashboard.pbix` | Power BI dashboard |
 
-age, gender, region
+## How to Run
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/prakash-kumar592/Customer-Behaviour-Analysis.git
+   cd Customer-Behaviour-Analysis
+   ```
+2. Install packages: `pip install pandas sqlalchemy psycopg2-binary notebook`
+3. Create a PostgreSQL database named `customer_behavior`.
+4. Set the `DB_PASSWORD` environment variable to your PostgreSQL password.
+5. Run all cells in `customer_behavior_python.ipynb`.
+6. Run the queries from `customer_behavior_sql.sql` in pgAdmin.
+7. Open the `.pbix` file in Power BI Desktop.
 
-purchase_amount, discount_applied, promo_code_used
-
-purchase_date
-
-🛠️ Tools & Technologies
-Category	Tools Used
-Programming	Python (Pandas, NumPy, Matplotlib, Seaborn)
-Database	PostgreSQL + pgAdmin
-Visualization	Power BI
-Documentation	Jupyter Notebook, Gamma App
-Version Control	Git & GitHub
-🔍 Project Steps
-1. Data Loading
-
-Loaded the dataset into Python using Pandas.
-
-Connected to PostgreSQL using SQLAlchemy and imported the cleaned data into a database table.
-
-2. Exploratory Data Analysis (EDA)
-
-Conducted univariate and bivariate analysis to explore distributions and relationships.
-
-Visualized trends and outliers using Matplotlib and Seaborn.
-
-Identified patterns in customer spending and regional performance.
-
-3. Data Cleaning
-
-Handled missing, duplicate, and inconsistent data.
-
-Standardized column names and formats.
-
-Encoded categorical variables for analysis.
-
-4. SQL Analysis
-
-Executed analytical queries using PostgreSQL to extract business insights, such as:
-
-Top customers by revenue
-
-Most responsive regions to promotions
-
-Discount effectiveness on sales volume
-
-5. Power BI Dashboard
-
-Built an interactive Power BI dashboard displaying key metrics:
-
-Total revenue & average purchase value
-
-Regional & demographic segmentation
-
-Promotional performance metrics
-
-6. Reporting & Presentation
-
-Compiled a concise analytical report summarizing insights and recommendations.
-
-Designed a Gamma presentation for professional storytelling and business presentation.
-
-📈 Dashboard Preview
-
-(Add a Power BI dashboard screenshot here — e.g., /assets/dashboard_preview.png)
-
-The dashboard provides a clear, interactive summary of customer insights and sales performance.
-
-🧾 Results & Insights
-
-Identified high-value customer segments driving major revenue.
-
-Found strong correlation between discounts and repeat purchases.
-
-Highlighted regional patterns that can improve marketing strategies.
-
-Provided data-driven recommendations for future promotional planning.
-
-▶️ How to Run
-1. Clone the Repository
-git clone https://github.com/Aryan-nitA/customer-behavior-analytics.git
-cd customer-behavior-analytics
-
-2. Install Dependencies
-pip install -r requirements.txt
-
-3. Run the Python Script
-python load_data.py
-
-4. Access PostgreSQL
-
-Open pgAdmin or use terminal to connect to your PostgreSQL server.
-
-Verify that the customer table is created and populated.
-
-5. Open Power BI Dashboard
-
-Launch Power BI Desktop.
-
-Open the .pbix file to explore and interact with visualizations.
-
-📬 Contact
-
-👤 Author: Prakash
-📧 Email: prakash.kumar989810@gmail.com
-
-🔗 LinkedIn: https://www.linkedin.com/in/prakash-kumar-2b72742ab/
-
-💻 GitHub: https://github.com/prakash-kumar592
+## Contact
+Prakash Kumar · [LinkedIn](https://www.linkedin.com/in/prakash-kumar-2b72742ab/) · [GitHub](https://github.com/prakash-kumar592)
