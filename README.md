@@ -56,6 +56,7 @@ Python (pandas), SQLAlchemy, PostgreSQL, Power BI, Jupyter Notebook
 | `customer_behavior_python.ipynb` | Cleaning and loading |
 | `customer_behavior_sql.sql` | Analysis queries |
 | `Customer_Behavior_Dashboard.pbix` | Power BI dashboard |
+| `Customer Shopping Behavior Analysis.pdf` | Project report |
 
 ## How to Run
 1. Clone the repository:
