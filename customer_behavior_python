@@ -1532,11 +1532,12 @@
    ],
    "source": [
     "from sqlalchemy import create_engine\n",
+    "import os\n",
     "from urllib.parse import quote_plus\n",
     "\n",
     "# Connection details\n",
     "username = \"postgres\"\n",
-    "raw_password = \"Aryan@123#\"   # your real password\n",
+    "raw_password = os.getenv(\"DB_PASSWORD\")\n",
     "password = quote_plus(raw_password)  # ✅ encodes @ and # safely\n",
     "host = \"localhost\"\n",
     "port = \"5432\"\n",
